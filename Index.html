@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to the Student Grade Management System </title>
+</head>
+<body>
+    <h1>Open console to see output</h1>
+    
+        <script>
+
+       
+            // Student Grade Management System (Console Based)
+
+// Welcome message (do-while loop)
+let shown = false;
+do {
+    console.log(" Welcome to the Student Grade Management System ");
+    shown = true;
+} while (!shown);
+
+// Student array
+let students = [];
+
+// Function to calculate grade (using if-else)
+function calculateGrade(marks) {
+    if (marks >= 80) return "A+";
+    else if (marks >= 70) return "A";
+    else if (marks >= 60) return "B";
+    else if (marks >= 50) return "C";
+    else if (marks >= 40) return "D";
+    else return "F";
+}
+
+// Input Students (Name + Marks)
+students.push({ name: "Rahim", marks: 85 });
+students.push({ name: "Karim", marks: 72 });
+students.push({ name: "Shafin", marks: 55 });
+students.push({ name: "Jamil", marks: 38 });
+
+students.forEach(s => {
+    s.grade = calculateGrade(s.marks);
+});
+
+// Display Student List (for loop)
+console.log("\n All Students List:");
+for (let i = 0; i < students.length; i++) {
+    console.log(`${students[i].name} - Marks: ${students[i].marks}, Grade: ${students[i].grade}`);
+}
+
+// Find Topper (highest marks)
+let topper = students.reduce((prev, current) => (prev.marks > current.marks) ? prev : current);
+console.log(`\n Topper: ${topper.name} | Marks: ${topper.marks} | Grade: ${topper.grade}`);
+
+// Passed Students (marks >= 40)
+console.log("\n Passed Students:");
+let passed = students.filter(s => s.marks >= 40);
+passed.forEach(s => console.log(`${s.name} - Marks: ${s.marks}, Grade: ${s.grade}`));
+
+// Delete Failed Students (using anonymous function)
+let deleteFailed = function (arr) {
+    return arr.filter(s => s.marks >= 40);
+};
+students = deleteFailed(students);
+console.log("\n After removing failed students:");
+console.log(students);
+
+// Switch Case (View details of student by name)
+function viewStudentDetails(name) {
+    switch (name) {
+        case "Rahim":
+        case "Karim":
+        case "Shafin":
+        case "Jamil":
+            let student = students.find(s => s.name === name);
+            if (student) {
+                console.log(`\n Details of ${name}: Marks = ${student.marks}, Grade = ${student.grade}`);
+            } else {
+                console.log(`\n Student ${name} not found (maybe failed & removed)`);
+            }
+            break;
+        default:
+            console.log("\n Invalid student name");
+    }
+}
+
+// Example check
+viewStudentDetails("Rahim");
+viewStudentDetails("Jamil");
+
+// Total + Average Marks (using while loop & arrow function)
+let i = 0, total = 0;
+while (i < students.length) {
+    total += students[i].marks;
+    i++;
+}
+let average = (() => total / students.length)();
+console.log(`\n Total Marks: ${total}, Average Marks: ${average.toFixed(2)}`);
+
+
+
+        </script>
+
+
+</body>
+</html>
